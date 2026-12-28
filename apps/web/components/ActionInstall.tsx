@@ -18,16 +18,15 @@ export interface CopyButtonProps {
 
 export type CopyState = "idle" | "copied" | "failed";
 
-export function copyLabel(state: CopyState){
-    if(state === "copied"){
-      return "Copied";
-    }
-    if(state === "failed"){
-      return "Failed";
-    }
-    return "Copy";
+export function copyLabel(state: CopyState): string {
+  if (state === "copied") {
+    return "Copied";
+  }
+  if (state === "failed") {
+    return "Failed";
+  }
+  return "Copy";
 }
-
 
 export function CopyButton({ text, label = "the text", className = "" }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>("idle");
@@ -40,6 +39,7 @@ export function CopyButton({ text, label = "the text", className = "" }: CopyBut
       setState("failed");
     }
   }
+
   return (
     <button
       type="button"
@@ -48,7 +48,7 @@ export function CopyButton({ text, label = "the text", className = "" }: CopyBut
       className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-control border border-rule px-3 text-sm text-ink hover:bg-raised ${className}`}
     >
       {copyLabel(state)}
-      <span className="sr-only"> {label}</span>
+      <span className="sr-only"> {state === "failed" ? `to copy ${label}` : label}</span>
     </button>
   );
 }

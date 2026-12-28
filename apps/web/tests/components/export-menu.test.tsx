@@ -120,16 +120,16 @@ describe("ActionInstall", () => {
     expect(s).toContain("'patrol'");
   });
 });
-describe("CopyButton", ()=>{
-  it("return the label for each copy state", ()=>{
+describe("CopyButton", () => {
+  it("returns the label for each copy state", () => {
     expect(copyLabel("idle")).toBe("Copy");
     expect(copyLabel("copied")).toBe("Copied");
     expect(copyLabel("failed")).toBe("Failed");
-  })
+  });
 
   it("renders the idle text and screen-reader label", () => {
     const html = renderToStaticMarkup(<CopyButton text="x" label="the link" />);
     expect(html).toContain("Copy");
     expect(html).toContain("the link");
   });
-})
+});
